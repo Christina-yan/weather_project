@@ -148,9 +148,6 @@ public class MainController {
                 log.error("Ошибка сохранения города {}", city.getName(), e);
                 Platform.runLater(() -> showError("Не удалось сохранить город: " + e.getMessage()));
             }
-//        } catch (CityNotFoundException e) {
-//            log.warn("Город не найден: {}", city.getName(), e);
-//            Platform.runLater(() -> showError("Город не найден: " + city.getName()));
         } catch (WeatherApiException e) {
             log.error("Ошибка API погоды для города {}", city.getName(), e);
             Platform.runLater(() -> showError("Ошибка получения погоды: " + e.getMessage()));
