@@ -2,7 +2,7 @@ package ui;
 
 import database.CityDao;
 import exceptions.CityNotFoundException;
-import exceptions.DatabaseExceptions;
+import exceptions.DatabaseException;
 import exceptions.WeatherApiException;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
@@ -125,7 +125,7 @@ public class MainController {
             } else {
                 log.info("Сохранённый город отсутствует");
             }
-        } catch (DatabaseExceptions e) {
+        } catch (DatabaseException e) {
             log.error("Ошибка чтения последнего города из БД", e);
             Platform.runLater(() -> showError("Ошибка базы данных: " + e.getMessage()));
         }
@@ -144,13 +144,13 @@ public class MainController {
 
             try {
                 cityDao.saveCity(city);
-            } catch (DatabaseExceptions e) {
+            } catch (DatabaseException e) {
                 log.error("Ошибка сохранения города {}", city.getName(), e);
                 Platform.runLater(() -> showError("Не удалось сохранить город: " + e.getMessage()));
             }
-        } catch (CityNotFoundException e) {
-            log.warn("Город не найден: {}", city.getName(), e);
-            Platform.runLater(() -> showError("Город не найден: " + city.getName()));
+//        } catch (CityNotFoundException e) {
+//            log.warn("Город не найден: {}", city.getName(), e);
+//            Platform.runLater(() -> showError("Город не найден: " + city.getName()));
         } catch (WeatherApiException e) {
             log.error("Ошибка API погоды для города {}", city.getName(), e);
             Platform.runLater(() -> showError("Ошибка получения погоды: " + e.getMessage()));
