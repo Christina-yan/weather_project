@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import exceptions.CityNotFoundException;
 import exceptions.WeatherApiException;
 
 import java.io.IOException;
@@ -214,7 +215,7 @@ public class WeatherApiClient {
         if (root.has("cod") && !"200".equals(root.get("cod").getAsString())) {
             String msg = root.has("message") ? root.get("message").getAsString() : "неизвестная ошибка";
             if ("404".equals(root.get("cod").getAsString())) {
-                throw new WeatherApiException("Город не найден: " + city + " (" + msg + ")");
+                throw new CityNotFoundException("Город не найден: " + city + " (" + msg + ")");
             }
             throw new WeatherApiException("Ошибка API: " + msg);
         }
@@ -229,6 +230,11 @@ public class WeatherApiClient {
                     .build();
             HttpResponse<String> response = httpClient.send(request,
                     HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
+
+            if (response.statusCode() == 404) {
+                // OpenWeatherMap отдаёт HTTP 404 для несуществующего города
+                throw new CityNotFoundException("Город не найден (HTTP 404): " + response.body());
+            }
 
             if (response.statusCode() != 200) {
                 throw new WeatherApiException("HTTP ошибка " + response.statusCode()
