@@ -37,4 +37,4 @@ build/
 
 errors.log
 data/
-applications.properties
+application.properties
