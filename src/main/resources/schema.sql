@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS saved_cities (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    city_name VARCHAR(100) NOT NULL,
+    country VARCHAR(10),
+    lat DOUBLE,
+    lon DOUBLE,
+    last_updated TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

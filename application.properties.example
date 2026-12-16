@@ -1,0 +1,5 @@
+# Copy these keys into src/main/resources/application.properties
+# The connection helper appends ;INIT=RUNSCRIPT FROM 'classpath:schema.sql'.
+db.url=jdbc:h2:./data/weather
+db.user=sa
+db.password=
