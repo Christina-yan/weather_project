@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ui.MainController"
+            prefHeight="700.0" prefWidth="900.0">
+
+    <top>
+        <VBox spacing="5.0">
+            <padding>
+                <Insets top="10.0" right="10.0" bottom="10.0" left="10.0"/>
+            </padding>
+            <TextField fx:id="citySearchField"
+                       promptText="Введите город..."
+                       prefHeight="35.0"/>
+            <ListView fx:id="suggestionsListView"
+                      prefHeight="120.0"
+                      visible="false"
+                      managed="false"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="8.0" alignment="CENTER">
+            <padding>
+                <Insets top="10.0" right="10.0" bottom="10.0" left="10.0"/>
+            </padding>
+
+            <HBox spacing="20.0" alignment="CENTER">
+                <ImageView fx:id="currentIconView" fitWidth="100.0" fitHeight="100.0" preserveRatio="true"/>
+                <VBox spacing="5.0" alignment="CENTER_LEFT">
+                    <Label fx:id="cityNameLabel" text="Город не выбран">
+                        <font>
+                            <Font name="System Bold" size="20.0"/>
+                        </font>
+                    </Label>
+                    <Label fx:id="descriptionLabel" text="—"/>
+                    <Label fx:id="tempLabel" text="—">
+                        <font>
+                            <Font name="System Bold" size="36.0"/>
+                        </font>
+                    </Label>
+                    <Label fx:id="feelsLikeLabel" text="Ощущается: —"/>
+                </VBox>
+            </HBox>
+
+            <HBox spacing="30.0" alignment="CENTER">
+                <VBox spacing="4.0" alignment="CENTER">
+                    <Label text="Мин/Макс" style="-fx-font-weight: bold;"/>
+                    <Label fx:id="minMaxLabel" text="—"/>
+                </VBox>
+                <VBox spacing="4.0" alignment="CENTER">
+                    <Label text="Влажность" style="-fx-font-weight: bold;"/>
+                    <Label fx:id="humidityLabel" text="—"/>
+                </VBox>
+                <VBox spacing="4.0" alignment="CENTER">
+                    <Label text="Давление" style="-fx-font-weight: bold;"/>
+                    <Label fx:id="pressureLabel" text="—"/>
+                </VBox>
+                <VBox spacing="4.0" alignment="CENTER">
+                    <Label text="Ветер" style="-fx-font-weight: bold;"/>
+                    <Label fx:id="windLabel" text="—"/>
+                </VBox>
+                <VBox spacing="4.0" alignment="CENTER">
+                    <Label text="Облачность" style="-fx-font-weight: bold;"/>
+                    <Label fx:id="cloudsLabel" text="—"/>
+                </VBox>
+                <VBox spacing="4.0" alignment="CENTER">
+                    <Label text="Осадки" style="-fx-font-weight: bold;"/>
+                    <Label fx:id="precipitationLabel" text="—"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox fx:id="forecastContainer"
+              spacing="15.0"
+              alignment="CENTER"
+              prefHeight="180.0">
+            <padding>
+                <Insets top="10.0" right="10.0" bottom="15.0" left="10.0"/>
+            </padding>
+
+            <VBox fx:id="forecastCard1" spacing="5.0" alignment="CENTER" prefWidth="150.0">
+                <Label fx:id="forecastDate1" text="—" style="-fx-font-weight: bold;"/>
+                <ImageView fx:id="forecastIcon1" fitWidth="50.0" fitHeight="50.0" preserveRatio="true"/>
+                <Label fx:id="forecastMinMax1" text="—"/>
+            </VBox>
+            <VBox fx:id="forecastCard2" spacing="5.0" alignment="CENTER" prefWidth="150.0">
+                <Label fx:id="forecastDate2" text="—" style="-fx-font-weight: bold;"/>
+                <ImageView fx:id="forecastIcon2" fitWidth="50.0" fitHeight="50.0" preserveRatio="true"/>
+                <Label fx:id="forecastMinMax2" text="—"/>
+            </VBox>
+            <VBox fx:id="forecastCard3" spacing="5.0" alignment="CENTER" prefWidth="150.0">
+                <Label fx:id="forecastDate3" text="—" style="-fx-font-weight: bold;"/>
+                <ImageView fx:id="forecastIcon3" fitWidth="50.0" fitHeight="50.0" preserveRatio="true"/>
+                <Label fx:id="forecastMinMax3" text="—"/>
+            </VBox>
+            <VBox fx:id="forecastCard4" spacing="5.0" alignment="CENTER" prefWidth="150.0">
+                <Label fx:id="forecastDate4" text="—" style="-fx-font-weight: bold;"/>
+                <ImageView fx:id="forecastIcon4" fitWidth="50.0" fitHeight="50.0" preserveRatio="true"/>
+                <Label fx:id="forecastMinMax4" text="—"/>
+            </VBox>
+        </HBox>
+    </bottom>
+</BorderPane>
