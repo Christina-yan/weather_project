@@ -1,5 +1,8 @@
-# Copy these keys into src/main/resources/application.properties
-# The connection helper appends ;INIT=RUNSCRIPT FROM 'classpath:schema.sql'.
-db.url=jdbc:h2:./data/weather
+weather.api.key=ВАШ_КЛЮЧ
+weather.api.base.url=https://api.openweathermap.org/data/2.5/
+weather.geo.base.url=https://api.openweathermap.org/geo/1.0/
+weather.api.units=metric
+weather.api.lang=ru
+db.url=jdbc:h2:./data/weatherdb;INIT=RUNSCRIPT FROM 'classpath:schema.sql'
 db.user=sa
 db.password=
