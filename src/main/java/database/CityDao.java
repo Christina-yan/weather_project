@@ -50,7 +50,7 @@ public class CityDao {
             }
 
             CitySuggestion city = new CitySuggestion(
-                    resultSet.getString("name"),
+                    resultSet.getString("city_name"),
                     resultSet.getString("country"),
                     resultSet.getDouble("lat"),
                     resultSet.getDouble("lon")
