@@ -81,6 +81,14 @@ public class MainController {
             executor.submit(() -> loadSuggestions(newVal.trim()));
         });
 
+        citySearchField.setOnAction(event -> {
+            String text = citySearchField.getText();
+            if (text != null && !text.isBlank()) {
+                CitySuggestion typed = new CitySuggestion(text.trim(), "", 0.0, 0.0);
+                executor.submit(() -> loadWeatherForCity(typed));
+            }
+        });
+
         suggestionsListView.setOnMouseClicked(event -> {
             int index = suggestionsListView.getSelectionModel().getSelectedIndex();
             if (index >= 0 && index < currentSuggestions.size()) {
@@ -148,9 +156,9 @@ public class MainController {
                 log.error("Ошибка сохранения города {}", city.getName(), e);
                 Platform.runLater(() -> showError("Не удалось сохранить город: " + e.getMessage()));
             }
-//        } catch (CityNotFoundException e) {
-//            log.warn("Город не найден: {}", city.getName(), e);
-//            Platform.runLater(() -> showError("Город не найден: " + city.getName()));
+        } catch (CityNotFoundException e) {
+            log.warn("Город не найден: {}", city.getName(), e);
+            Platform.runLater(() -> showError("Город не найден: " + city.getName()));
         } catch (WeatherApiException e) {
             log.error("Ошибка API погоды для города {}", city.getName(), e);
             Platform.runLater(() -> showError("Ошибка получения погоды: " + e.getMessage()));
